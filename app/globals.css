@@ -1,26 +1,159 @@
 @import "tailwindcss";
 
+/* ============================================================
+   DESIGN TOKENS — light/dark CSS variables
+   All components reference these variables, never raw hex values.
+   Theme toggle works by adding/removing the `dark` class on <html>.
+   ============================================================ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Surfaces */
+  --bg:          #F9FAFB;   /* page background — off-white */
+  --surface:     #FFFFFF;   /* card/panel surface */
+  --surface-2:   #F3F4F6;   /* subtle inset surface (e.g. skill chip bg) */
+
+  /* Text */
+  --text:        #0F172A;   /* primary text — near-black (Slate 900) */
+  --text-muted:  #6B7280;   /* secondary / meta text (Gray 500) */
+
+  /* Border */
+  --border:      #E5E7EB;   /* dividers, card borders (Gray 200) */
+
+  /* Accent — sharp tech-blue */
+  --accent:      #2563EB;   /* primary accent (Blue 600) */
+  --accent-light:#EFF6FF;   /* accent tint for hover states (Blue 50) */
+  --accent-hover:#1D4ED8;   /* accent on hover (Blue 700) */
+  --accent-gradient: linear-gradient(135deg, #0ea5e9, #4f46e5);
+
+  /* Particle background (Hero canvas) */
+  --particle:    #93C5FD;   /* dot color in light mode (Blue 300) */
+  
+  /* Global page background gradient */
+  --bg-gradient: radial-gradient(ellipse at top center, #e0f2fe 0%, #F9FAFB 100%);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.dark {
+  /* Surfaces */
+  --bg:          #0A0A0F;   /* page background — deep charcoal, not pure black */
+  --surface:     #111827;   /* card/panel surface (Gray 900) */
+  --surface-2:   #1F2937;   /* subtle inset surface (Gray 800) */
+
+  /* Text */
+  --text:        #F1F5F9;   /* primary text — cool light gray (Slate 100) */
+  --text-muted:  #9CA3AF;   /* secondary / meta text (Gray 400) */
+
+  /* Border */
+  --border:      #1F2937;   /* dividers, card borders (Gray 800) */
+
+  /* Accent — same blue, reads naturally brighter on dark bg */
+  --accent:      #3B82F6;   /* primary accent (Blue 500) */
+  --accent-light:#1E3A5F;   /* accent tint for hover states */
+  --accent-hover:#60A5FA;   /* accent on hover (Blue 400) */
+  --accent-gradient: linear-gradient(135deg, #3B82F6, #60A5FA);
+
+  /* Particle background (Hero canvas) */
+  --particle:    #1D4ED8;   /* dot color in dark mode (Blue 700) */
+  
+  /* Global page background gradient */
+  --bg-gradient: radial-gradient(ellipse at top center, #172554 0%, #0A0A0F 100%);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ============================================================
+   BASE STYLES
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg);
+  background-image: var(--bg-gradient);
+  background-attachment: fixed;
+  color: var(--text);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* ============================================================
+   UTILITY CLASSES (used across components via className)
+   ============================================================ */
+
+/* Consistent section padding */
+.section-padding {
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .section-padding {
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-padding {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+/* Max content width */
+.content-width {
+  max-width: 1024px;
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+}
+
+/* Accent underline — thin blue line under section headings */
+.accent-line {
+  display: block;
+  width: 3rem;
+  height: 3px;
+  background-color: var(--accent);
+  margin-top: 0.5rem;
+}
+
+/* Card base */
+.card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+/* ============================================================
+   REDUCED MOTION
+   Disables transitions and animations for users who prefer it.
+   The MagneticBackground canvas also checks this via JS.
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
 }
