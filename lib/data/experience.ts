@@ -20,6 +20,6 @@ export const experienceData: ExperienceItem[] = [
       "Integrated the IMPRESSION API, syncing 3,122 firm/cooperator records across 9 PSI sectors",
       "Built an AI analytics feature (Ollama, LangChain, FastAPI, ChromaDB) ingesting data in 1,000-record batches, with linear regression forecasting on 12-month windows"
     ],
-    awardingPhoto: "/images/experience/dost-awarding.jpg"
+    awardingPhoto: "/images/experience/dost-awarding.JPG"
   }
 ];
