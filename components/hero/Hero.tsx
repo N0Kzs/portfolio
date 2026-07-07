@@ -49,7 +49,7 @@ export default function Hero() {
             transition={{ duration: 0.5, delay: 0.75 }}
           >
             <a
-              href="/resume.pdf"
+              href="/Resume.pdf"
               download
               className="border border-[var(--accent)] text-[var(--accent)] bg-transparent hover:bg-[var(--accent-light)] rounded-lg px-8 py-4 text-lg font-medium transition-colors inline-block"
             >
